@@ -53,7 +53,7 @@ export const NavBar = () => {
       setIsMobileView(screenWidth < 768);
     };
 
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", handleResize);
 
     handleResize(); // Initial check for tablet and mobile view
@@ -101,10 +101,10 @@ export const NavBar = () => {
             </Nav>
             <span className="navbar-text">
               <div className="social-icon">
-                <a href="https://linkedin.com/in/ranugasenadeera"><img src={icons8} alt="" /></a>
-                <a href="https://github.com/ranugasenadeera"><img src={icons9} alt="" /></a>
+                <a href="https://linkedin.com/in/ranugasenadeera" aria-label="LinkedIn"><img src={icons8} alt="" /></a>
+                <a href="https://github.com/ranugasenadeera" aria-label="GitHub"><img src={icons9} alt="" /></a>
                 <a href="mailto:senadeerakrg@gmail.com"><img src={icons10} alt="" /></a>
-                <a href="https://www.instagram.com/ranuga_geeneth"><img src={icons11} alt="" /></a>
+                <a href="https://www.instagram.com/ranuga_geeneth" aria-label="Instagram"><img src={icons11} alt="" /></a>
               </div>
               <HashLink to='#connect'>
                 <button className="vvd rounded-pill"><span>Let’s Connect</span></button>
