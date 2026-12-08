@@ -64,33 +64,33 @@ export const Contact = () => {
     <section className="contact" id="connect">
       <Container>
         <Row className="align-items-center">
-          <Col size={12} md={6}>
+          <Col xs={12} md={6}>
             <TrackVisibility>
               {({ isVisible }) =>
                 <Lottie animationData={contactAnimation} loop={true} style={{ height: 300, width: 300, marginLeft: 'auto', marginRight: 'auto', display: 'block' }} />
               }
             </TrackVisibility>
           </Col>
-          <Col size={12} md={6}>
+          <Col xs={12} md={6}>
             <TrackVisibility>
               {({ isVisible }) =>
                 <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
                   <h2>Get In Touch</h2>
                   <form ref={form} onSubmit={sendEmail}>
                     <Row>
-                      <Col size={12} sm={6} className="px-1">
+                      <Col xs={12} sm={6} className="px-1">
                         <input type="text" name="from_first_name" value={formDetails.from_first_name} placeholder="First Name" onChange={(e) => onFormUpdate('from_first_name', e.target.value)} required />
                       </Col>
-                      <Col size={12} sm={6} className="px-1">
+                      <Col xs={12} sm={6} className="px-1">
                         <input type="text" name="from_last_name" value={formDetails.from_last_name} placeholder="Last Name" onChange={(e) => onFormUpdate('from_last_name', e.target.value)} required />
                       </Col>
-                      <Col size={12} sm={6} className="px-1">
+                      <Col xs={12} sm={6} className="px-1">
                         <input type="email" name="from_email" value={formDetails.from_email} placeholder="Email Address" onChange={(e) => onFormUpdate('from_email', e.target.value)} required />
                       </Col>
-                      <Col size={12} sm={6} className="px-1">
+                      <Col xs={12} sm={6} className="px-1">
                         <input type="tel" name="from_phone" value={formDetails.from_phone} placeholder="Phone No." onChange={(e) => onFormUpdate('from_phone', e.target.value)} />
                       </Col>
-                      <Col size={12} className="px-1">
+                      <Col xs={12} className="px-1">
                         <textarea rows="6" name="message" value={formDetails.message} placeholder="Message" onChange={(e) => onFormUpdate('message', e.target.value)} required></textarea>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '10px' }}>
                           <button className="vvd rounded-pill" type="submit" style={{ zIndex: 1 }}><span>{buttonText}</span></button>

@@ -3,7 +3,7 @@ import { Container, Row, Col } from "react-bootstrap";
 import { ArrowRightCircle } from "react-bootstrap-icons";
 import "animate.css";
 import TrackVisibility from "react-on-screen";
-import pic from "../assets/img/pic.png";
+import pic from "../assets/img/pic.webp";
 
 export const Banner = () => {
   const [loopNum, setLoopNum] = useState(0);
@@ -112,7 +112,7 @@ export const Banner = () => {
                 <div
                   className={
                     isVisible
-                      ? "animate__animated animate__zoomIn"
+                      ? "animate__animated animate__fadeIn"
                       : ""
                   }
                 >

@@ -42,7 +42,7 @@ export const Skills = () => {
               <p>Proficient in both front-end and back-end development, with expertise in creating responsive and dynamic web applications.</p>
               {/* Left navigation icon */}
               <button
-                className="btn btn-dark d-flex align-items-center justify-content-center position-absolute rounded-circle"
+                className="btn btn-dark d-none d-md-flex align-items-center justify-content-center position-absolute rounded-circle"
                 style={{ top: "70%", left: "30px", transform: "translateY(-50%)", width: "40px", height: "40px", zIndex: 2 }}
                 onClick={() => carouselRef.current && carouselRef.current.previous()}
                 aria-label="Previous"
@@ -51,7 +51,7 @@ export const Skills = () => {
               </button>
               {/* Right navigation icon */}
               <button
-                className="btn btn-dark d-flex align-items-center justify-content-center position-absolute rounded-circle"
+                className="btn btn-dark d-none d-md-flex align-items-center justify-content-center position-absolute rounded-circle"
                 style={{ top: "70%", right: "30px", transform: "translateY(-50%)", width: "40px", height: "40px", zIndex: 2 }}
                 onClick={() => carouselRef.current && carouselRef.current.next()}
                 aria-label="Next"
@@ -65,6 +65,8 @@ export const Skills = () => {
                 className="owl-carousel owl-theme skill-slider"
                 itemClass="carousel-item-padding-10-px"
                 arrows={false} // Hide default arrows
+                swipeable={true}
+                draggable={true}
               >
                 <div className="item">
                   <FaJava size={80} color="#007396" style={iconStyle} />

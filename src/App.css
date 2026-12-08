@@ -298,7 +298,7 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 .banner {
   margin-top: -50px;
   padding: 260px 0 180px 0;
-  background-image: url('./assets/img/background2.jpg');
+  background-image: url('./assets/img/background2.webp');
   background-position: top center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -398,7 +398,7 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 
 .skill-bx {
   text-align: center;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(4px);
   padding: 60px 50px;
   margin-top: -60px;
 }
@@ -626,7 +626,7 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(1px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -919,8 +919,7 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 
   .newsletter-bx h3 {
     text-align: center;
-    margin-left: 160px;
-    /* Remove all margins */
+    margin-left: 0;
     width: 100%;
     /* Make the h3 take full width */
   }
@@ -1022,4 +1021,30 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   color: #B8B8B8;
   letter-spacing: 0.5px;
   margin-top: 20px;
+}
+/* Subtler, faster entrance animations */
+.animate__animated {
+  --animate-duration: 0.6s;
+}
+.animate__fadeInUp {
+  --animate-duration: 0.6s;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Tablet navbar: too crowded for the social icons (they also live in the footer) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  nav.navbar .navbar-text .social-icon {
+    display: none;
+  }
 }

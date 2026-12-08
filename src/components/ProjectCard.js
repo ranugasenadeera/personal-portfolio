@@ -4,7 +4,7 @@ import { FaGithub, FaLaptopCode, FaMobileAlt, FaServer } from "react-icons/fa";
 export const ProjectCard = ({ title, description, imgUrl, link, frontendLink, appLink, backendLink, briefIntro }) => {
   const openLink = (url) => (e) => {
     e.stopPropagation();
-    window.open(url, "_blank");
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const highlightTechnologies = (text) => {
@@ -49,11 +49,15 @@ export const ProjectCard = ({ title, description, imgUrl, link, frontendLink, ap
       "Next.js"
     ];
 
-    // Highlight technologies with a suitable background color
-    technologies.forEach((tech) => {
-      const regex = new RegExp(`(${tech})`, "gi");
-      text = text.replace(regex, `<span class="highlight">${tech}</span>`);
-    });
+    // Highlight technologies in a single pass (longest names first) so that
+    // overlapping terms like "Java" / "JavaScript" never produce nested spans.
+    const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = [...technologies]
+      .sort((x, y) => y.length - x.length)
+      .map(escapeRegex)
+      .join("|");
+    const regex = new RegExp(`(?<![A-Za-z0-9])(${pattern})(?![A-Za-z0-9])`, "gi");
+    text = text.replace(regex, (match) => `<span class="highlight">${match}</span>`);
 
     return text;
   };
@@ -61,9 +65,9 @@ export const ProjectCard = ({ title, description, imgUrl, link, frontendLink, ap
   const highlightedDesc = highlightTechnologies(description);
 
   return (
-    <Col size={12} sm={6} md={4}>
+    <Col xs={12} sm={6} md={4}>
       <div className="proj-imgbx">
-        <img src={imgUrl} alt={title} />
+        <img src={imgUrl} alt={title} loading="lazy" decoding="async" />
         <div className="proj-intro">
           <span dangerouslySetInnerHTML={{ __html: highlightedDesc }}></span>
         </div>

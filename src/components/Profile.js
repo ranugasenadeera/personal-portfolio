@@ -74,7 +74,7 @@ const Profile = () => {
     }}>
       <Container>
         <Row>
-          <Col size={12}>
+          <Col xs={12}>
             <h2 style={{
               fontSize: '45px',
               fontWeight: '700',

@@ -1,22 +1,22 @@
 import { Container, Row, Col, Tab, Nav } from "react-bootstrap";
 import { FaGithub } from "react-icons/fa";
 import { ProjectCard } from "./ProjectCard";
-import ERM from "../assets/img/ERM.png";
-import student from "../assets/img/student.png";
-import portfolio from "../assets/img/portfolio.png";
-import car from "../assets/img/car.png";
-import task from "../assets/img/task.png";
-import colorSharp2 from "../assets/img/color-sharp2.png";
+import ERM from "../assets/img/ERM.webp";
+import student from "../assets/img/student.webp";
+import portfolio from "../assets/img/portfolio.webp";
+import car from "../assets/img/car.webp";
+import task from "../assets/img/task.webp";
+import colorSharp2 from "../assets/img/color-sharp2.webp";
 import 'animate.css';
 import TrackVisibility from 'react-on-screen';
-import mindwell from "../assets/img/mindwell.png";
-import finance from "../assets/img/finance.png";
-import mealer from "../assets/img/mealer.png";
-import country from "../assets/img/country.png";
-import hospital from "../assets/img/hospital.png";
-import sales from "../assets/img/sales.png";
-import mail from "../assets/img/mail.png";
-import evCharging from "../assets/img/ev-charging.png";
+import mindwell from "../assets/img/mindwell.webp";
+import finance from "../assets/img/finance.webp";
+import mealer from "../assets/img/mealer.webp";
+import country from "../assets/img/country.webp";
+import hospital from "../assets/img/hospital.webp";
+import sales from "../assets/img/sales.webp";
+import mail from "../assets/img/mail.webp";
+import evCharging from "../assets/img/ev-charging.webp";
 
 export const Projects = () => {
 
@@ -127,7 +127,7 @@ export const Projects = () => {
     <section className="project" id="projects">
       <Container>
         <Row>
-          <Col size={12}>
+          <Col xs={12}>
             <TrackVisibility>
               {({ isVisible }) =>
                 <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
@@ -145,7 +145,7 @@ export const Projects = () => {
                         <Nav.Link eventKey="third">Coming Soon</Nav.Link>
                       </Nav.Item>
                     </Nav>
-                    <Tab.Content id="slideInUp" className={isVisible ? "animate__animated animate__slideInUp" : ""}>
+                    <Tab.Content id="slideInUp" className={isVisible ? "animate__animated animate__fadeInUp" : ""}>
                       <Tab.Pane eventKey="first">
                         <Row>
                           {
@@ -206,7 +206,7 @@ export const Projects = () => {
           </Col>
         </Row>
       </Container>
-      <img className="background-image-right" src={colorSharp2} alt="Background" />
+      <img className="background-image-right" src={colorSharp2} alt="Background" loading="lazy" decoding="async" />
     </section>
   )
 }
